@@ -693,7 +693,7 @@ h2.hl .w:last-of-type,h2.hf .w:first-of-type,.contact h2.hf .w:not(:last-of-type
 @media(prefers-reduced-motion:reduce){.about{min-height:0}}
 /* interface motion: words that make room, sheets that sink back, card that lifts out */
 #preview .wd{display:inline-block;max-width:100%}#preview .dot{color:var(--ink)}
-@media(prefers-reduced-motion:no-preference){#build .step{transform-origin:50% 0;scale:calc(1 - var(--u,0)*.07);translate:0 calc(var(--u,0)*-3svh)}
+@media(prefers-reduced-motion:no-preference){#build .step{will-change:scale,translate;transform-origin:50% 0;scale:calc(1 - var(--u,0)*.07);translate:0 calc(var(--u,0)*-3svh)}
 #build .step::after{content:"";position:absolute;inset:0;z-index:4;background:#0C1440;opacity:calc(var(--u,0)*.55);pointer-events:none}}
 #look{perspective:1400px}
 /* improvements */
@@ -1056,9 +1056,8 @@ if(!still){
     const s=h/H,bz=tall?11*H/h0:11,turning=shut>.001,rot=turning?'rotateY('+180*shut+'deg) ':'';
     Object.assign(lid.style,tall?{width:W+'px',height:H+'px',left:'0px',top:'0px',transform:'translateY('+(top-(H-h)/2)+'px) '+rot+'scale('+s+')'}
       :{width:w+'px',height:h+'px',left:(W-w)/2+'px',top:top+'px',transform:rot||'none'});
-    lid.style.transformStyle=turning?'':'flat';
     lid.style.setProperty('--k',k.toFixed(3));lid.style.setProperty('--bz',bz+'px');flip(el,shut>.5);
-    el.querySelectorAll('.slab,.edge,.lt-back').forEach(n=>n.style.visibility=turning&&k<.995?'':'hidden');
+    el.querySelector('.lt-back').style.visibility=shut>.5?'':'hidden';
     const b=tall?bz:11*(1-k),o=b+2*bz/11,d=(tall?1:1-k)*bz/11;
     Object.assign(el.querySelector('.lt-scr').style,{borderRadius:40*(1-k)/(tall?s:1)+'px',boxShadow:k>.995?'none':'0 0 0 '+b+'px #0b080a,0 0 0 '+o+'px #6F7BB5,'+7*d+'px '+8*d+'px 0 '+o+'px #2D376A,0 30px 70px #000a'});
     return{W,H,top,h}};
@@ -1074,7 +1073,6 @@ if(!still){
   intro.querySelector('.lt-back').innerHTML=outro.querySelector('.lt-back').innerHTML;
   const flip=(el,gone)=>el.querySelector('.lt-scr').style.visibility=gone?'hidden':'';
   const pose=phone?poseP:poseL;
-  if(phone)document.querySelectorAll('.lt-lid').forEach(l=>{for(const side of ['l','r']){const e=document.createElement('i');e.className='edge '+side;l.append(e)}for(let n=1;n<=7;n++){const e=document.createElement('i');e.className='slab';e.style.transform='translateZ('+(-3*n)+'px)';l.append(e)}});
   const plane=$('#plane');plane.hidden=false;document.querySelectorAll('.lt-lid').forEach(l=>{const m=document.createElement('i');m.className='lip';m.style.cssText='position:absolute;top:0;left:50%';l.append(m)});
   outro.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')&&e.target.closest('.lt-scr'))outro.scrollIntoView()});
   /* one scroll, swipe or key plays the whole zoom: into the laptop, or out of it and shut */
@@ -1489,7 +1487,8 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();write(
 #build .act .slots~.cart b::before{content:"\\2713  ";animation:msgin .3s 2.2s backwards}
 #build .act .reel .big{animation:wipe 1.2s steps(3,end) .4s backwards}@keyframes wipe{from{clip-path:inset(0 0 100% 0)}}
 #build .act .reel .play i{animation:run 3.5s linear .4s both}@keyframes run{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.lt.on.ph .lt-back{inset:calc(var(--bz,11px)*-1 - 2px);border-radius:calc(var(--bz,11px)*4.7)}
+.lt.on.ph .lt-lid{transform-style:flat}
+.lt.on.ph .lt-back{backface-visibility:visible;box-shadow:inset 0 0 0 1px #6F7BB5,7px 8px 0 #2D376A,0 30px 70px #000a;inset:calc(var(--bz,11px)*-1 - 2px);border-radius:calc(var(--bz,11px)*4.7)}
 .lt.on.ph .slab{inset:calc(var(--bz,11px)*-1);border-radius:calc(var(--bz,11px)*4.5)}
 .lt.on.ph .edge.l{left:calc(var(--bz,11px)*-1 - 1px)}.lt.on.ph .edge.r{right:calc(var(--bz,11px)*-1 - 1px)}
 .lt.on.ph .lt-lid::before{right:calc(var(--bz,11px)*-1 - 6px)}.lt.on.ph .lt-lid::after{left:calc(var(--bz,11px)*-1 - 6px)}
