@@ -3,33 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy, Tanmay Khariwal</title>
-<meta name="theme-color" content="#1E1418">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23E8937A'%2F%3E%3Ctext%20x%3D'32'%20y%3D'46'%20font-family%3D'Arial%20Narrow%2CArial'%20font-weight%3D'900'%20font-size%3D'38'%20text-anchor%3D'middle'%20fill%3D'%231E1418'%3ETK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>Privacy, Tanmay Khariwal</title><meta name="description" content="How this site handles your information: no cookies, no tracking."><link rel="canonical" href="https://tanmaykhariwal.github.io/privacy.html">
+<meta name="theme-color" content="#111C4E">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23FF3D8B'%2F%3E%3Ctext%20x%3D'32'%20y%3D'46'%20font-family%3D'Arial%20Narrow%2CArial'%20font-weight%3D'900'%20font-size%3D'38'%20text-anchor%3D'middle'%20fill%3D'%23111C4E'%3ETK%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#1E1418;color:#F4E9E1;font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;color-scheme:dark}
-main{max-width:640px;margin:0 auto;padding:48px 20px 80px}
-h1{font:900 clamp(3rem,12vw,5rem)/1 "Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase}
-h2{font-size:1.15rem;margin-top:32px}
-p{color:#BFA7A0;margin-top:8px}
-a{color:#F4E9E1;text-underline-offset:4px;display:inline-block;padding:10px 0}
-a:focus-visible{outline:2px solid #E8937A;outline-offset:4px}
+/* Shared by all three pages. Paste as the first rules of each page's <style>. Do not rename. */
+:root,.navy{--bg:#111C4E;--ink:#FFFFFF;--mute:#C3C8E6;--hot:#FF3D8B;--line:#2B3978}
+.light{--bg:#FFFFFF;--ink:#111C4E;--mute:#4A5280;--hot:#E0176B;--line:#D9DCEF}
+.pink{--bg:#FF3D8B;--ink:#111C4E;--mute:#111C4E;--hot:#FFFFFF;--line:#111C4E55}
+:root{--deep:#0C1440;--display:"Big Shoulders Display","Display stand-in","Arial Narrow",sans-serif;--pad:clamp(20px,6vw,96px);--out:cubic-bezier(.23,1,.32,1)}
+.navy,.light,.pink{background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 18px/1.6 "Instrument Sans",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+header{position:relative;padding:0 var(--pad) 40px;overflow:clip}
+header a{display:inline-flex;align-items:center;min-height:60px;font-weight:500;font-size:.95rem}
+h1,h2,.no{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.88}
+h1{font-size:min(27vw,350px);color:var(--hot);margin-top:10px}
+.no{font-size:clamp(1.9rem,4.7vw,4rem);line-height:1;margin-top:14px}
+main{padding:30px var(--pad) 70px}
+section{display:grid;grid-template-columns:1fr 1.5fr;gap:4vw;padding:30px 0}section+section{border-top:2px solid var(--ink)}
+h2{font-size:clamp(2.1rem,3.6vw,3.2rem);line-height:.95;text-wrap:balance}p{max-width:62ch}.up{color:var(--mute);padding-top:20px}
+.plane{position:absolute;right:7vw;bottom:34px;width:110px;rotate:-14deg}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:10px;padding:24px 0}.plane{width:64px;bottom:30px;right:22px}h1{margin-top:26px}main{padding-top:12px}}
+a:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+p a{display:inline-block;padding-block:10px;margin-block:-10px}
 </style>
 </head>
-<body>
+<body class="light">
+<header class="navy"><a href="./">Back to the site</a><h1>Privacy</h1><p class="no">No cookies. No tracking. No accounts.</p>
+<svg class="plane" viewBox="0 0 64 48" aria-hidden="true"><path d="M62 6 3 19l19 8z" fill="#FF3D8B"/><path d="M62 6 22 27l3 16z" fill="#B81F60"/><path d="M62 6 22 27l24 11z" fill="#FF6BA6"/></svg></header>
 <main>
-<a href="./">Back to the site</a>
-<h1>Privacy</h1>
-<p>Last updated December 2026.</p>
-<h2>What this site collects</h2>
-<p>Nothing. There are no accounts, cookies or tracking tools on this site. The message helper only writes a WhatsApp message on your own device; it is not stored, and nothing is sent until you press send.</p>
-<h2>Outside services</h2>
-<p>Fonts load from Google Fonts. As with any website, those services and the company hosting this site can see your IP address and browser type when your device requests a file.</p>
-<h2>If you message or call me</h2>
-<p>I see your phone number, your name and what you send. I use them to reply and to do the work you ask for. I do not sell them. WhatsApp has its own privacy policy.</p>
-<h2>Delete your details</h2>
-<p>Ask me on <a href="https://wa.me/918608823102">WhatsApp</a> or call <a href="tel:+918608823102">+91 86088 23102</a>, and I will delete the messages and details I hold about you.</p>
-</main>
+<section><h2>What this site collects</h2><p>Nothing. The message helper and the box where you type your business name work on your own device. What you type is not stored by this site. When you open WhatsApp, the message is passed to WhatsApp to fill it in, and it reaches me only when you press send.</p></section>
+<section><h2>Outside services</h2><p>Fonts load from Google Fonts, the 3D code loads from jsDelivr, and GitHub Pages hosts the site. As with any website, these services can see your IP address and browser type when your device requests a file.</p></section>
+<section><h2>If you message or call me</h2><p>I see your phone number, your name and what you send. I use them to reply and to do the work you ask for. I do not sell them. WhatsApp has its own privacy policy.</p></section>
+<section><h2>Delete your details</h2><p>Ask me on <a href="https://wa.me/918608823102">WhatsApp</a> or call <a href="tel:+918608823102">+91 86088 23102</a>, and I will delete the messages and details I hold about you.</p></section>
+<p class="up">Last updated December 2026.</p></main>
 </body>
 </html>

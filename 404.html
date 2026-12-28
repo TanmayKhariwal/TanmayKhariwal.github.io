@@ -1,4 +1,51 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found, Tanmay Khariwal</title>
-<style>body{margin:0;min-height:100svh;display:grid;place-content:center;padding:20px;text-align:center;background:#1E1418;color:#F4E9E1;font:17px/1.6 system-ui,sans-serif}a{color:#F4E9E1;display:inline-block;padding:12px}</style>
-<h1>Page not found</h1><p>That address does not exist.</p><p><a href="./">Go to the site</a></p></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found, Tanmay Khariwal</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FF3D8B">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23FF3D8B'%2F%3E%3Ctext%20x%3D'32'%20y%3D'46'%20font-family%3D'Arial%20Narrow%2CArial'%20font-weight%3D'900'%20font-size%3D'38'%20text-anchor%3D'middle'%20fill%3D'%23111C4E'%3ETK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#FF3D8B;color:#111C4E;font:500 18px/1.45 "Instrument Sans",system-ui,sans-serif}
+main{position:relative;height:100svh;min-height:360px;overflow:clip}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.home{position:absolute;z-index:5;left:clamp(20px,6vw,96px);top:0;min-height:60px;display:flex;align-items:center;font-size:.95rem;color:inherit;text-decoration:none}
+.four{position:absolute;top:50%;translate:0 -58%;font:900 min(48vw,96svh)/.74 "Big Shoulders Display","Arial Narrow",sans-serif}
+.four.l{left:4.5vw}.four.r{right:4.5vw}
+/* the plane's loop round my head is the zero */
+.zero{position:absolute;left:50%;top:50%;height:min(66svh,33vw);aspect-ratio:300/420;translate:-50% -58%;overflow:visible}
+.fly{offset-path:path("M150 12A138 198 0 0 1 150 408A138 198 0 0 1 150 12Z");offset-rotate:auto;offset-distance:18%;transform-origin:0 0;animation:loop 6s linear infinite}
+@keyframes loop{from{offset-distance:18%}to{offset-distance:118%}}
+@media(prefers-reduced-motion:reduce){.fly{animation:none}}
+.me{position:absolute;z-index:2;left:50%;bottom:0;height:min(76svh,40vw);width:auto;translate:-50% 0;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.txt{position:absolute;z-index:4;inset:auto 0 0;padding:0 clamp(20px,6vw,96px) 34px;display:flex;justify-content:space-between;align-items:flex-end}
+h1{font:900 clamp(2.6rem,4.3vw,4.4rem)/.9 "Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase}
+.txt p{margin-top:8px;max-width:27ch;text-wrap:balance}.go{display:grid;gap:4px;justify-items:center}
+.btn{min-height:56px;padding:0 34px;display:inline-flex;align-items:center;border-radius:99px;background:#111C4E;color:#fff;font-weight:600;text-decoration:none;font-size:1.1rem}
+.btn:focus-visible{outline-color:#111C4E}
+.alt{min-height:44px;display:inline-flex;align-items:center;color:inherit;font-weight:600;text-underline-offset:4px}
+@media(min-width:761px) and (min-height:521px){.four{font-size:min(48vw,76svh)}}
+@media(min-width:761px) and (max-height:520px){.four{font-size:54svh;translate:0 -78%}}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .four{font-size:min(64vw,38svh);top:29%;translate:0 -50%}.four.l{left:2vw}.four.r{right:2vw}
+ .zero{height:min(66vw,38svh);top:30%;translate:-50% -50%}.me{height:50svh;bottom:20svh}
+ .txt{background:#111C4E;color:#fff;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:14px;text-align:center;min-height:33svh;padding-top:14px;padding-bottom:14px}
+ .go{justify-items:stretch}.alt{justify-content:center}
+ .txt p{max-width:none}.btn{justify-content:center;background:#FF3D8B;color:#111C4E}.btn:focus-visible{outline-color:#fff}
+}
+@media(max-width:760px) and (max-height:640px){
+ .txt{gap:8px;font-size:16px}h1{font-size:2.2rem}.btn{min-height:48px}
+}
+@media(min-width:761px) and (max-aspect-ratio:1/1){.txt{align-items:center}.go{width:min(100%,420px)}}
+</style></head><body>
+<a class="home" href="/">Tanmay Khariwal</a>
+<main>
+<span class="four l" aria-hidden="true">4</span><span class="four r" aria-hidden="true">4</span>
+<svg class="zero" viewBox="0 0 300 420" aria-hidden="true"><ellipse cx="150" cy="210" rx="138" ry="198" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="3 21" stroke-linecap="round"/>
+<g class="fly"><g transform="rotate(29) scale(1.5) translate(-32 -24)"><path d="M62 6 3 19l19 8z" fill="#fff"/><path d="M62 6 22 27l3 16z" fill="#111C4E"/><path d="M62 6 22 27l24 11z" fill="#E9ECFA"/></g></g></svg>
+<img class="me" src="/img/me.webp" alt="Cartoon of Tanmay Khariwal" width="1579" height="2237">
+<div class="txt"><div><h1>Page not found</h1><p>The plane took a wrong turn. This address goes nowhere.</p></div><div class="go"><a class="btn" href="/">Fly me home</a><a class="alt" href="https://wa.me/918608823102?text=Hi%20Tanmay%2C%20I%20have%20an%20idea%20to%20build.">Message me</a></div></div>
+</main>
+</body></html>
