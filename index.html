@@ -586,7 +586,7 @@ nav{background:var(--bg);color:var(--ink);transition:background-color .25s,color
 /* Service sheets and the closing-device contact. Goes after fragile.css. */
 #build .step{--fs:19.4vw;--fm:32vw;min-height:100svh;display:grid;grid-template-columns:1fr 540px 1fr;grid-template-rows:auto 1fr;gap:0 24px;padding-block:64px 44px;border-radius:36px 36px 0 0;background:var(--bg);box-shadow:0 -10px 40px #0C144033;overflow:clip}
 #build .step:nth-of-type(2){--fs:16.7vw;--fm:31vw}#build .step:nth-of-type(3){--fs:13.7vw;--fm:22.5vw}
-@media(min-height:740px){#build .step{position:sticky;top:0}}@media(max-height:739px){#build .step{position:relative}}
+#build .step{position:sticky;top:min(0px,calc(100svh - var(--sh,100svh)))}
 #build .step>h2{grid-area:1/1/2/-1;z-index:3;max-width:none;width:100%;margin:0;font-size:min(var(--fs),36svh);line-height:.86;white-space:nowrap;text-align:center;transform:none;translate:none;pointer-events:none}
 #build .step ul{display:contents}
 #build .step li{grid-row:2;align-self:end;z-index:3;border:0;padding:0 0 12px}#build .step li:first-child{grid-column:1}#build .step li:last-child{grid-column:3}
@@ -693,7 +693,7 @@ h2.hl .w:last-of-type,h2.hf .w:first-of-type,.contact h2.hf .w:not(:last-of-type
 @media(prefers-reduced-motion:reduce){.about{min-height:0}}
 /* interface motion: words that make room, sheets that sink back, card that lifts out */
 #preview .wd{display:inline-block;max-width:100%}#preview .dot{color:var(--ink)}
-@media(min-height:740px) and (prefers-reduced-motion:no-preference){#build .step{transform-origin:50% 0;scale:calc(1 - var(--u,0)*.07);translate:0 calc(var(--u,0)*-3svh)}
+@media(prefers-reduced-motion:no-preference){#build .step{transform-origin:50% 0;scale:calc(1 - var(--u,0)*.07);translate:0 calc(var(--u,0)*-3svh)}
 #build .step::after{content:"";position:absolute;inset:0;z-index:4;background:#0C1440;opacity:calc(var(--u,0)*.55);pointer-events:none}}
 #look{perspective:1400px}
 /* improvements */
@@ -1014,12 +1014,13 @@ const tilt=document.querySelectorAll('.hero,.step,.contact');
 function frame(){
   const H=innerHeight;
   if(!still){
-    steps.forEach((el,i)=>{const r=el.getBoundingClientRect(),n=steps[i+1]||$('#work');if(n)el.style.setProperty('--u',clamp(1-(n.getBoundingClientRect().top+36)/H).toFixed(3));const act=clamp(1.25-Math.abs(r.top+r.height/2-H/2)/(H*.75));el.style.setProperty('--v',act.toFixed(3));if(act>.92)el.classList.add('act');else if(act<.3)el.classList.remove('act')});
+    steps.forEach((el,i)=>{const r=el.getBoundingClientRect(),n=steps[i+1]||$('#work');if(n)el.style.setProperty('--u',clamp(1-(n.getBoundingClientRect().top+36)/H).toFixed(3));const act=clamp(1.25-Math.abs(r.top+r.height/2-H/2)/(H*.75));el.style.setProperty('--v',act.toFixed(3));if(r.top<H*.8&&r.bottom>0)el.classList.add('act');else if(r.top>=H)el.classList.remove('act')});
     tx0+=((mx<0?0:mx/innerWidth-.5)-tx0)*.06;ty0+=((my<0?0:my/H-.5)-ty0)*.06;
     const X=tx0.toFixed(3),Y=ty0.toFixed(3);tilt.forEach(el=>{el.style.setProperty('--mx',X);el.style.setProperty('--my',Y)})}
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+{const size=new ResizeObserver(es=>es.forEach(e=>e.target.style.setProperty('--sh',e.target.offsetHeight+'px')));steps.forEach(el=>size.observe(el))}
 
 /* 4. message helper: the picks (and the name typed above) become one sentence, all on the visitor's device */
 $('#pick').oninput=e=>{const f=$('#pick').elements,n=$('#bname').value.trim().replace(/[.,!?\s]+$/,''),box=$('#preview'),
@@ -1050,12 +1051,16 @@ if(!still){
   if(phone){intro.classList.add('ph');outro.classList.add('ph');intro.firstElementChild.insertAdjacentHTML('beforeend','<span class="swipe" aria-hidden="true">Swipe up</span>')}
   /* a phone: the same journey, but it turns around instead of folding shut */
   const poseP=(el,k,shut)=>{const W=document.documentElement.clientWidth,H=el.firstElementChild.offsetHeight,wide=H<520,
-    h0=wide?H*.7:Math.min(H*.72,W*.78*2.05),w0=wide?Math.min(W*.8,H*1.6):h0/2.05,z=1-shut*(wide?.6:H<700?.5:.36),
-    w=mix(w0,W,k)*z,h=mix(h0,H,k)*z,top=mix((H-h0*z)/2+10+shut*(wide?34:H<700?40:44),0,k),b=11*(1-k),lid=el.querySelector('.lt-lid');
-    Object.assign(lid.style,{width:w+'px',height:h+'px',left:(W-w)/2+'px',top:top+'px',transform:'rotateY('+(180*shut)+'deg)'});
-    lid.style.setProperty('--k',k.toFixed(3));flip(el,shut>.5);
-    el.querySelectorAll('.slab,.edge').forEach(n=>n.style.visibility=k>.995?'hidden':'');
-    Object.assign(el.querySelector('.lt-scr').style,{borderRadius:40*(1-k)+'px',boxShadow:k>.995?'none':'0 0 0 '+b+'px #0b080a,0 0 0 '+(b+2)+'px #6F7BB5,'+7*(1-k)+'px '+8*(1-k)+'px 0 '+(b+2)+'px #2D376A,0 30px 70px #000a'});
+    tall=H/W>1.6,h0=wide?H*.7:Math.min(H*.72,W*.78*2.05),w0=wide?Math.min(W*.8,H*1.6):tall?h0*W/H:h0/2.05,z=1-shut*(wide?.6:H<700?.5:.36),
+    w=mix(w0,W,k)*z,h=mix(h0,H,k)*z,top=mix((H-h0*z)/2+10+shut*(wide?34:H<700?40:44),0,k),lid=el.querySelector('.lt-lid');
+    const s=h/H,bz=tall?11*H/h0:11,turning=shut>.001,rot=turning?'rotateY('+180*shut+'deg) ':'';
+    Object.assign(lid.style,tall?{width:W+'px',height:H+'px',left:'0px',top:'0px',transform:'translateY('+(top-(H-h)/2)+'px) '+rot+'scale('+s+')'}
+      :{width:w+'px',height:h+'px',left:(W-w)/2+'px',top:top+'px',transform:rot||'none'});
+    lid.style.transformStyle=turning?'':'flat';
+    lid.style.setProperty('--k',k.toFixed(3));lid.style.setProperty('--bz',bz+'px');flip(el,shut>.5);
+    el.querySelectorAll('.slab,.edge,.lt-back').forEach(n=>n.style.visibility=turning&&k<.995?'':'hidden');
+    const b=tall?bz:11*(1-k),o=b+2*bz/11,d=(tall?1:1-k)*bz/11;
+    Object.assign(el.querySelector('.lt-scr').style,{borderRadius:40*(1-k)/(tall?s:1)+'px',boxShadow:k>.995?'none':'0 0 0 '+b+'px #0b080a,0 0 0 '+o+'px #6F7BB5,'+7*d+'px '+8*d+'px 0 '+o+'px #2D376A,0 30px 70px #000a'});
     return{W,H,top,h}};
   /* k: 0 = a laptop on the desk, 1 = you are inside its screen. shut: 0 open, 1 closed */
   const poseL=(el,k,shut)=>{const W=document.documentElement.clientWidth,H=el.firstElementChild.offsetHeight,small=W<=760,
@@ -1484,15 +1489,16 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();write(
 #build .act .slots~.cart b::before{content:"\\2713  ";animation:msgin .3s 2.2s backwards}
 #build .act .reel .big{animation:wipe 1.2s steps(3,end) .4s backwards}@keyframes wipe{from{clip-path:inset(0 0 100% 0)}}
 #build .act .reel .play i{animation:run 3.5s linear .4s both}@keyframes run{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.lt.on.ph .lt-back{inset:calc(var(--bz,11px)*-1 - 2px);border-radius:calc(var(--bz,11px)*4.7)}
+.lt.on.ph .slab{inset:calc(var(--bz,11px)*-1);border-radius:calc(var(--bz,11px)*4.5)}
+.lt.on.ph .edge.l{left:calc(var(--bz,11px)*-1 - 1px)}.lt.on.ph .edge.r{right:calc(var(--bz,11px)*-1 - 1px)}
+.lt.on.ph .lt-lid::before{right:calc(var(--bz,11px)*-1 - 6px)}.lt.on.ph .lt-lid::after{left:calc(var(--bz,11px)*-1 - 6px)}
 </style>
 <script>
 {const still=matchMedia('(prefers-reduced-motion:reduce)').matches,out='cubic-bezier(.34,1.5,.64,1)';
 /* name: one letter each, so it lights under the pointer */
 document.querySelectorAll('.hero h1>span').forEach((line,n)=>{const word=document.createElement('i');word.append(...[...line.textContent].map(c=>Object.assign(document.createElement('em'),{textContent:c})));line.replaceChildren(word);
-  /* rolls once from what you are to who you are */
-  if(still)return;const was=Object.assign(document.createElement('u'),{textContent:['Student','Builder'][n],ariaHidden:'true'});line.append(was);
-  const o={duration:750,delay:(document.documentElement.classList.contains('seen')?900:2900)+n*140,easing:'cubic-bezier(.76,0,.24,1)',fill:'both'};
-  word.animate([{translate:'0 110%'},{translate:'0 0'}],o);was.animate([{translate:'0 0'},{translate:'0 -115%'}],o).onfinish=()=>was.remove()});
+});
 /* photo ripples like water under a mouse */
 const img=document.getElementById('portrait'),disp=document.querySelector('#liq feDisplacementMap');let run=0;
 img.addEventListener('pointerenter',e=>{if(still||e.pointerType!=='mouse')return;const t0=performance.now(),id=++run;img.style.filter='url(#liq)';
